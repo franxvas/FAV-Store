@@ -1,0 +1,123 @@
+import { localImageOptions } from './catalogConfig';
+import type { Product } from '../types/product';
+import { slugify } from '../lib/slug';
+
+function image(key: string) {
+  return localImageOptions.find((item) => item.key === key)?.url || '';
+}
+
+function product(values: Partial<Product> & Pick<Product, 'id' | 'name' | 'category' | 'price' | 'imageUrl'>): Product {
+  return {
+    slug: slugify(values.name),
+    brand: values.category.includes('Office') || values.category === 'Windows' ? 'Microsoft' : values.category,
+    oldPrice: 0,
+    stock: 20,
+    shortDescription: 'Licencia digital original con entrega inmediata y soporte de activacion.',
+    longDescription: 'Recibe tu licencia digital original con instrucciones claras, entrega por correo o WhatsApp y soporte de activacion para dejar el software funcionando correctamente.',
+    localImageKey: '',
+    tags: ['Clave digital', 'Entrega inmediata'],
+    duration: 'Permanente',
+    devices: '1PC',
+    licenseType: 'Clave digital',
+    region: 'Global',
+    trustBadges: ['100% Original', 'Entrega inmediata', 'Soporte 24/7'],
+    rating: 4.7,
+    reviewCount: 156,
+    relatedProductIds: [],
+    featured: true,
+    active: true,
+    immediateDelivery: true,
+    createdAt: null,
+    updatedAt: null,
+    ...values,
+  };
+}
+
+export const sampleProducts: Product[] = [
+  product({
+    id: 'demo-office-2021',
+    name: 'Office 2021 Professional Plus Permanente 1PC',
+    category: 'Microsoft Office',
+    price: 38,
+    oldPrice: 50,
+    imageUrl: image('office2021'),
+    tags: ['Permanente', '1PC'],
+    reviewCount: 156,
+  }),
+  product({
+    id: 'demo-office-2024',
+    name: 'Office 2024 Professional Plus Permanente 1PC',
+    category: 'Microsoft Office',
+    price: 44,
+    oldPrice: 115,
+    imageUrl: image('office2024'),
+    tags: ['Perpetua', '1PC'],
+    reviewCount: 98,
+  }),
+  product({
+    id: 'demo-windows-11',
+    name: 'Licencia Windows 11 Pro Permanente 1PC',
+    category: 'Windows',
+    price: 51,
+    oldPrice: 80,
+    imageUrl: image('windows11'),
+    tags: ['Perpetua', '1PC'],
+    reviewCount: 204,
+  }),
+  product({
+    id: 'demo-office-365',
+    name: 'Office 365 Pro Plus Anual',
+    category: 'Microsoft Office',
+    price: 40,
+    oldPrice: 120,
+    imageUrl: image('office365'),
+    tags: ['1 año', '5 dispositivos'],
+    duration: '1 año',
+    devices: '5 dispositivos',
+    reviewCount: 121,
+  }),
+  product({
+    id: 'demo-eset',
+    name: 'ESET NOD32 Antivirus 1 año',
+    category: 'Antivirus',
+    price: 45,
+    oldPrice: 70,
+    imageUrl: image('eset'),
+    tags: ['1 año', '1 dispositivo'],
+    duration: '1 año',
+    devices: '1 dispositivo',
+    reviewCount: 87,
+  }),
+  product({
+    id: 'demo-bitdefender',
+    name: 'Bitdefender Total Security',
+    category: 'Antivirus',
+    price: 59,
+    oldPrice: 110,
+    imageUrl: image('bitdefender'),
+    tags: ['1 año', '5 dispositivos'],
+    duration: '1 año',
+    devices: '5 dispositivos',
+    reviewCount: 64,
+  }),
+  product({
+    id: 'demo-nitro',
+    name: 'Nitro PDF Pro 14',
+    category: 'PDF & Diseño',
+    price: 55,
+    oldPrice: 90,
+    imageUrl: image('nitro'),
+    tags: ['Perpetua', 'Clave digital'],
+    reviewCount: 45,
+  }),
+  product({
+    id: 'demo-visio',
+    name: 'Microsoft Visio 2024 Professional',
+    category: 'PDF & Diseño',
+    price: 65,
+    oldPrice: 140,
+    imageUrl: image('visio2024'),
+    tags: ['Perpetua', '1PC'],
+    reviewCount: 39,
+  }),
+];

@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Producto {
+  id          String         @id @default(cuid())
+  nombre      String
+  descripcion String
+  precio      Float
+  categoria   String
+  imagenUrl   String
+  hayStock    Boolean        @default(true)
+  detalles    DetallePedido[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model Pedido {
+  id             String         @id @default(cuid())
+  email          String
+  nombre         String
+  telefono       String?
+  metodoPago     String
+  montoTotal     Float
+  comprobanteUrl String?
+  estado         EstadoPedido   @default(PENDIENTE)
+  detalles       DetallePedido[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model DetallePedido {
+  id         String   @id @default(cuid())
+  pedidoId   String
+  pedido     Pedido   @relation(fields: [pedidoId], references: [id])
+  productoId String
+  producto   Producto @relation(fields: [productoId], references: [id])
+  cantidad   Int      @default(1)
+  precio     Float
+}
+
+enum EstadoPedido {
+  PENDIENTE
+  VALIDANDO
+  COMPLETADO
+  CANCELADO
+}
+
+model UsuarioAdmin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cupon {
+  id        String   @id @default(cuid())
+  codigo    String   @unique
+  descuento Float
+  activo    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

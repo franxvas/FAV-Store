@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060b13" />
+    <meta
+      name="description"
+      content="FAV Tech vende licencias digitales originales de Windows, Office y antivirus en Perú, con entrega rápida, garantía de activación y soporte por WhatsApp."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="FAV Tech | Licencias digitales originales en Perú" />
+    <meta
+      property="og:description"
+      content="Compra software original para tu PC: Windows, Office y antivirus con entrega digital, pagos locales y soporte técnico."
+    />
+    <meta property="og:site_name" content="FAV Tech" />
+    <title>FAV Tech | Licencias digitales originales en Perú</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "OnlineStore",
+        "name": "FAV Tech",
+        "description": "Tienda online de licencias digitales originales de Windows, Office y antivirus en Peru.",
+        "areaServed": "PE",
+        "url": "https://favtech.pe",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+51-948-833-385",
+          "contactType": "customer support",
+          "availableLanguage": "Spanish"
+        },
+        "paymentAccepted": "Yape, Plin, credit card, debit card, PayPal"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('root').innerHTML = `
+          <main style="min-height:100vh;display:grid;place-items:center;background:#060b13;color:#e2e8f0;font-family:Inter,Arial,sans-serif;padding:24px;">
+            <section style="max-width:680px;border:1px solid rgba(148,163,184,.22);background:rgba(15,23,42,.82);border-radius:24px;padding:32px;box-shadow:0 24px 70px rgba(0,0,0,.35);">
+              <p style="margin:0 0 10px;color:#67e8f9;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;">FAV Tech</p>
+              <h1 style="margin:0 0 14px;color:white;font-size:32px;line-height:1.1;">Abre la tienda desde el servidor local</h1>
+              <p style="margin:0 0 20px;line-height:1.7;color:#94a3b8;">Esta app usa React, Vite y una API local. Si abres index.html con doble clic, el navegador no puede compilar los archivos .tsx y veras la pagina en blanco.</p>
+              <div style="background:#020617;border:1px solid rgba(148,163,184,.18);border-radius:14px;padding:16px;margin-bottom:18px;">
+                <code style="display:block;color:#a5f3fc;margin-bottom:8px;">npm install</code>
+                <code style="display:block;color:#a5f3fc;">npm run dev</code>
+              </div>
+              <p style="margin:0;color:#cbd5e1;">Luego entra a <strong style="color:white;">http://localhost:3000</strong>.</p>
+            </section>
+          </main>
+        `;
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
